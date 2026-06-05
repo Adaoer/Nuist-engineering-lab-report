@@ -7,7 +7,7 @@
 1. 先完成或更新 Markdown 正文。
 2. 优先使用用户提供的真实模板，不要仿制。
 3. 如果没有模板，使用 `templates/实验模板.docx`。
-4. 运行 `scripts/generate_lab_report_docx.py`。
+4. 运行 `scripts` 包（`python -m scripts report.md`）。
 5. 打开或通过其他方式验证生成的 `.docx` 文件，再返回给用户。
 
 ## 模板选择
@@ -33,7 +33,10 @@
 直接运行脚本，不要手动重写 DOCX 转换逻辑。
 
 ```bash
-# macOS / Linux
+# macOS / Linux - 推荐方式（包模式）
+python -m scripts report.md
+
+# 兼容方式（旧单文件调用仍然可用）
 python scripts/generate_lab_report_docx.py report.md
 python scripts/generate_lab_report_docx.py report.md --output report.docx
 python scripts/generate_lab_report_docx.py report.md --template 实验模板.docx
@@ -44,6 +47,7 @@ python scripts/generate_lab_report_docx.py report.md --conflict rename
 
 ```powershell
 # Windows
+python -m scripts report.md
 python scripts/generate_lab_report_docx.py report.md
 python scripts/generate_lab_report_docx.py report.md --output report.docx
 python scripts/generate_lab_report_docx.py report.md --template 实验模板.docx
@@ -82,7 +86,7 @@ python scripts/generate_lab_report_docx.py report.md --conflict rename
 | `inline_code` | Consolas | Consolas | 9pt | 否 |
 | `code` | Consolas | Consolas | 9pt | 否 |
 
-整个文档只使用 **四种字体**：**黑体**、**宋体**、**Times New Roman**、**Consolas**。要统一调整风格，只需修改 `scripts/generate_lab_report_docx.py` 顶部 `FONT_MAP` 字典。
+整个文档只使用 **四种字体**：**黑体**、**宋体**、**Times New Roman**、**Consolas**。要统一调整风格，只需修改 `scripts/config.py` 中的 `FONT_MAP` 字典。
 
 ### 图片处理
 
@@ -130,3 +134,13 @@ python -m pip install python-docx
 ```
 
 不要因为缺少此包而悄悄省略 DOCX 输出。备用方案是返回 Markdown 正文和安装指令。
+
+### 可选依赖
+
+安装 `latex2mathml` 可启用 **LaTeX → OMML（Word 公式对象）** 转换，使数学公式在 DOCX 中显示为可编辑的专业排版公式（分数竖排、积分号、求和符号等），而非纯文本：
+
+```bash
+python -m pip install latex2mathml
+```
+
+未安装时，生成器自动降级为纯 Unicode 文本渲染（`\frac{a}{b}` → `a / b`），不影响其他功能。
