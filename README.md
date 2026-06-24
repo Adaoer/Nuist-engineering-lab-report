@@ -6,7 +6,7 @@
 
 ```bash
 # 从 GitHub 安装
-npx skills add https://github.com/Adaoer/Nuist-engineering-lab-report/tree/main/Nuist-engineering-lab-report
+npx skills add https://github.com/Mieluoxxx/Nuist-engineering-lab-report/tree/main/Nuist-engineering-lab-report
 
 # 或从本地路径安装
 npx skills add ./Nuist-engineering-lab-report
